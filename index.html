@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TaskMate — All-in-One</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>TaskMate — All-in-One</h1>
+      <div class="progress-wrap" title="Completion">
+        <div id="progress" class="progress"></div>
+      </div>
+    </div>
+    <div class="controls">
+      <input id="main-search" type="search" placeholder="Search tasks & notes..." />
+      <select id="search-scope" class="theme-select">
+        <option value="all">All</option>
+        <option value="tasks">Tasks</option>
+        <option value="notes">Notes</option>
+      </select>
+      <select id="theme-picker" class="theme-select" title="Theme">
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blue">Blue Calm</option>
+        <option value="forest">Forest</option>
+      </select>
+      <button id="export-all" class="theme-select">Export</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <aside class="left">
+      <div class="card task-card">
+        <form id="task-form" class="task-form" autocomplete="off">
+          <input id="task-title" placeholder="Task title" required />
+          <textarea id="task-notes" placeholder="Notes (optional)"></textarea>
+          <div class="form-row">
+            <input id="task-due" type="date" />
+            <select id="task-priority">
+              <option value="High">High</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Low">Low</option>
+            </select>
+            <select id="task-category">
+              <option>General</option>
+              <option>Work</option>
+              <option>Personal</option>
+              <option>Study</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:.5rem;margin-top:.4rem;align-items:center">
+            <button id="add-task" class="btn" type="submit">Add Task</button>
+            <button id="clear-tasks" class="action ghost" type="button">Clear Completed</button>
+            <button id="import-tasks" class="action ghost" type="button">Import</button>
+            <input id="file-input" type="file" accept=".json,.csv" style="display:none" />
+          </div>
+        </form>
+      </div>
+
+      <div class="card" style="margin-top:.7rem">
+        <h3 style="margin:0 0 .5rem 0">Notes</h3>
+        <form id="note-form" style="display:flex;flex-direction:column;gap:.5rem">
+          <input id="note-title" placeholder="Note title" />
+          <textarea id="note-body" placeholder="Write something..."></textarea>
+          <div style="display:flex;gap:.5rem;align-items:center">
+            <input id="note-tag" placeholder="Tag (e.g., Ideas)" />
+            <label style="display:inline-flex;align-items:center;gap:.3rem">
+              <input id="note-pin" type="checkbox" /> Pin
+            </label>
+            <button id="add-note" class="btn" type="button">Add Note</button>
+          </div>
+        </form>
+        <div class="notes-list" id="notes-list"></div>
+      </div>
+    </aside>
+
+    <section>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem">
+          <div style="display:flex;gap:.5rem;align-items:center">
+            <select id="filter-category"><option value="All">All categories</option></select>
+            <select id="filter-status">
+              <option value="All">All</option>
+              <option value="Active">Active</option>
+              <option value="Completed">Completed</option>
+            </select>
+            <select id="sort-tasks">
+              <option value="dueAsc">Due ↑</option>
+              <option value="dueDesc">Due ↓</option>
+              <option value="priority">Priority</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:.5rem;align-items:center">
+            <button id="toggle-compact" class="action ghost">Compact</button>
+            <button id="export-tasks" class="action ghost">Export</button>
+          </div>
+        </div>
+        <ul id="task-list" class="task-list"></ul>
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;margin-top:.6rem;gap:.5rem">
+        <button id="clear-all" class="action ghost">Clear All</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>TaskMate — All-in-One. Data stored locally.</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
